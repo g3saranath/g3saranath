@@ -4,9 +4,22 @@
 
 </div>
 
+<p align="center">
+  <a href="https://scholar.google.com/citations?user=haF4QnMAAAAJ&hl=en"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-scholar-dark.svg"><img src="assets/button-scholar-light.svg" width="200" alt="Google Scholar"></picture></a>
+  <a href="https://www.linkedin.com/in/gayathri-saranathan-2346a6183/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-linkedin-dark.svg"><img src="assets/button-linkedin-light.svg" width="200" alt="LinkedIn"></picture></a>
+</p>
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/section-expertise-dark.svg"><img src="assets/section-expertise-light.svg" width="100%" alt="What I work on."></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/expertise-dark.svg"><img src="assets/expertise-light.svg" width="100%" alt="Enterprise agentic AI, LLM evaluation, retrieval and RAG, and AI for science."></picture>
+<p align="center">
+  <a href="https://ojs.aaai.org/index.php/AAAI/article/view/41468"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-1-dark.svg"><img src="assets/tile-1-light.svg" width="49%" alt="Enterprise agentic AI: tool-using agents and copilots, with policy guardrails that keep infrastructure safe."></picture></a>
+  <a href="https://aclanthology.org/2025.acl-long.1477/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-2-dark.svg"><img src="assets/tile-2-light.svg" width="49%" alt="LLM evaluation: smaller benchmarks that keep model rankings, and metrics for generated content."></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/g3saranath/Tutorial-on-Advanced-RAG"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-3-dark.svg"><img src="assets/tile-3-light.svg" width="49%" alt="Retrieval and RAG: dense and sparse retrieval, reranking, and grounded answers."></picture></a>
+  <a href="https://sc24.conference-program.com/presenter/?uid=893904"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tile-4-dark.svg"><img src="assets/tile-4-light.svg" width="49%" alt="AI for science: active learning and deep kernel learning for autonomous experiments."></picture></a>
+</p>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/section-work-dark.svg"><img src="assets/section-work-light.svg" width="100%" alt="Selected work."></picture>
 
@@ -26,7 +39,8 @@
 </p>
 
 <details>
-<summary>More projects</summary>
+<summary><b>More projects</b></summary>
+<br>
 
 - [HPC Copilot trajectories](https://github.com/g3saranath/trajectories-for-hpc-copilot): Curated agent trajectories for a suite of HPC copilot agents.
 - [US Cultural Landscape Analysis](https://github.com/g3saranath/US_cultural_landscape_analysis): A dashboard of audience clusters and engagement across YouTube content.
@@ -37,10 +51,51 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/section-research-dark.svg"><img src="assets/section-research-light.svg" width="100%" alt="Research and talks."></picture>
 
+<a href="https://scholar.google.com/citations?user=haF4QnMAAAAJ&hl=en"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/scholar-dark.svg"><img src="assets/scholar-light.svg" width="100%" alt="Google Scholar: 66 citations, h-index 4, 16 works listed, as of December 2026."></picture></a>
+
 <p align="center">
+  <a href="https://ojs.aaai.org/index.php/AAAI/article/view/41468"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-sentinel-dark.svg"><img src="assets/card-sentinel-light.svg" width="49%" alt="InfrastructureSentinel, AAAI 2026: policy-enforced guardrails for secure MCP-driven infrastructure agents."></picture></a>
   <a href="https://aclanthology.org/2025.acl-long.1477/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-sublime-dark.svg"><img src="assets/card-sublime-light.svg" width="49%" alt="SubLIME, ACL 2025: evaluating LLMs on smaller benchmarks while preserving model rankings."></picture></a>
-  <a href="https://sc24.conference-program.com/presenter/?uid=893904"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-sc24-dark.svg"><img src="assets/card-sc24-light.svg" width="49%" alt="SC24: presentations on foundation models and active learning for autonomous experiments."></picture></a>
 </p>
+
+<p align="center">
+  <a href="https://sc24.conference-program.com/presenter/?uid=893904"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-sc24-dark.svg"><img src="assets/card-sc24-light.svg" width="49%" alt="Autonomous experiments: active learning and meta-learning for electron microscopy, at SC23 and SC24."></picture></a>
+  <a href="https://scholar.google.com/citations?user=haF4QnMAAAAJ&hl=en"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-patent-dark.svg"><img src="assets/card-patent-light.svg" width="49%" alt="Generating textual features: a US patent application, 2025."></picture></a>
+</p>
+
+<details>
+<summary><b>All publications</b></summary>
+<br>
+
+**2026**
+- [InfrastructureSentinel: Policy enforced guardrails for secure MCP-driven infrastructure agents](https://ojs.aaai.org/index.php/AAAI/article/view/41468). AAAI 2026.
+- Building a Trusted Agentic AI System for HPC Systems Management. SC26 Workshops.
+
+**2025**
+- [SubLIME: Subset selection via rank correlation prediction for data-efficient LLM evaluation](https://aclanthology.org/2025.acl-long.1477/). ACL 2025.
+- SubLIME*: Data Efficient Foundation Model Evaluation across Modalities, Languages and Benchmarks. ICLR 2025 Workshop on Data Problems for Foundation Models.
+- Advancing Autonomous Microscopy Agents with domain guided dynamic retrieval in a Virtual Foundation Model OS. Supercomputing Asia 2025.
+- Methods and systems for generating textual features. US patent application US-20250086389-A1.
+
+**2024**
+- DELE: Data Efficient LLM Evaluation. ICLR 2024 Workshop on Data Problems for Foundation Models.
+- [Data efficient evaluation of large language models and text-to-image models via adaptive sampling](https://arxiv.org/abs/2406.15527). arXiv.
+- [Active Learning Surrogates for Integrating Electron Microscopy and Computational Insights from Simulations in Autonomous Experiments](https://sc24.conference-program.com/presenter/?uid=893904). SC24.
+- Driving Autonomous Experiments and Molecular Explorations aided by Virtual Foundation Model OS. Trillion Parameter Consortium Workshop, SC24.
+- Towards FAIR Workflows for Federated Experimental Sciences. IEEE CAI 2024.
+- Enrichment and Acceleration of Edge to Exascale Computational Steering Workflow with Common Metadata Framework. Cray User Group 2024.
+- SubLIME: Less is More for LLM Evaluation. DCAI Workshop, The Web Conference 2024.
+
+**2023**
+- Towards rapid autonomous electron microscopy with active meta-learning. SC23 Workshops.
+
+**Earlier**
+- Design and development of miniaturized antenna for wireless energy harvesting. Nanyang Technological University, 2022.
+- DoReMi: Difficulty-Oriented Reasoning Effort Modeling of Science Problems for Language Models.
+
+The full, current list is on [Google Scholar](https://scholar.google.com/citations?user=haF4QnMAAAAJ&hl=en).
+
+</details>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg"><img src="assets/footer-light.svg" width="100%" alt="Designed with care in Singapore. Thanks for stopping by."></picture>
 

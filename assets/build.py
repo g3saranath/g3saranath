@@ -278,7 +278,7 @@ def tile_science(t):
 
 EXPERTISE = [
     ("Enterprise agentic AI", tile_agents,
-     ["Agents and copilots that use tools to get", "real work done inside the enterprise."]),
+     ["Tool-using agents and copilots, with policy", "guardrails that keep infrastructure safe."]),
     ("LLM evaluation", tile_eval,
      ["Smaller benchmarks that keep model", "rankings, and metrics for generated content."]),
     ("Retrieval and RAG", tile_rag,
@@ -288,25 +288,121 @@ EXPERTISE = [
 ]
 
 
-def expertise(t):
-    w, h = 880, 548
-    css, body = "", ""
-    defs = shadow_filter(t) + spectrum_gradient("spec", 140, animate=False)
-    for i, (title, fn, desc) in enumerate(EXPERTISE):
-        col, row = i % 2, i // 2
-        x, y = 10 + col * 440, 8 + row * 272
-        scene, scss = fn(t)
-        css += scss
-        body += (f'<g class="rise" style="animation-delay:{0.1 + i * 0.12:.2f}s">'
-                 f'<g transform="translate({x} {y})">{card_rect(t, 0, 0, 420, 254)}'
-                 f'<g transform="translate(28 24)">{scene}</g>'
-                 f'<text x="30" y="178" font-size="23" font-weight="600" letter-spacing="-.4" '
-                 f'fill="{t["text"]}">{esc(title)}</text>'
-                 f'<text x="30" y="206" font-size="15.5" fill="{t["sec"]}">{esc(desc[0])}</text>'
-                 f'<text x="30" y="228" font-size="15.5" fill="{t["sec"]}">{esc(desc[1])}</text>'
-                 f"</g></g>")
-    title = "What I work on: " + "; ".join(e[0] for e in EXPERTISE) + "."
-    return svg(w, h, title, body, css, defs)
+def expertise_tile(t, i):
+    title, fn, desc = EXPERTISE[i]
+    scene, scss = fn(t)
+    css = scss + f"""
+.plus{{transform-box:fill-box;transform-origin:center;animation:plus 3.6s {EASE} infinite;}}
+@keyframes plus{{0%,70%,100%{{transform:scale(1);}}80%{{transform:scale(1.14);}}}}
+.ripple{{transform-box:fill-box;transform-origin:center;animation:ripple 3.6s ease-out infinite;}}
+@keyframes ripple{{0%,70%{{transform:scale(1);opacity:0;}}72%{{opacity:.5;}}100%{{transform:scale(1.9);opacity:0;}}}}
+"""
+    defs = spectrum_gradient("spec", 140, animate=False)
+    body = (f'<g class="rise" style="animation-delay:{0.05 + (i % 2) * 0.12:.2f}s">'
+            f'<g transform="translate(10 8)">{card_rect(t, 0, 0, 420, 254)}'
+            f'<g transform="translate(28 24)">{scene}</g>'
+            f'<circle class="ripple" cx="384" cy="36" r="15" fill="none" stroke="{t["sec"]}" stroke-width="1.5"/>'
+            f'<g class="plus"><circle cx="384" cy="36" r="15" fill="{t["text"]}"/>'
+            f'<path d="M384 29.5 v13 M377.5 36 h13" stroke="{t["card"]}" stroke-width="2.4" stroke-linecap="round"/></g>'
+            f'<text x="30" y="178" font-size="23" font-weight="600" letter-spacing="-.4" '
+            f'fill="{t["text"]}">{esc(title)}</text>'
+            f'<text x="30" y="206" font-size="15.5" fill="{t["sec"]}">{esc(desc[0])}</text>'
+            f'<text x="30" y="228" font-size="15.5" fill="{t["sec"]}">{esc(desc[1])}</text>'
+            f"</g></g>")
+    return svg(440, 270, f"{title}. {' '.join(desc)}", body, css, defs)
+
+
+# ---------------------------------------------------------------------------
+# Google Scholar at a glance, with rolling numbers
+# ---------------------------------------------------------------------------
+
+SCHOLAR = [("66", "Citations"), ("4", "h-index"), ("16", "Works listed")]
+
+
+def odometer(t, x, y, value, size, delay, fill):
+    """Digits that roll up into place, like a counter settling."""
+    line = size * 1.2
+    out, css = "", ""
+    cw = size * 0.62
+    left = x - cw * len(value) / 2
+    for k, ch in enumerate(value):
+        d = int(ch)
+        seq = list(range(10)) + list(range(d + 1))  # one full turn, then land
+        col = "".join(
+            f'<text x="{left + cw * (k + .5):.1f}" y="{y + j * line:.1f}" text-anchor="middle" '
+            f'font-size="{size}" font-weight="600" letter-spacing="-1" fill="{fill}">{n}</text>'
+            for j, n in enumerate(seq))
+        shift = (len(seq) - 1) * line
+        name = f"roll{abs(hash((x, k))) % 10000}"
+        css += (f".{name}{{transform:translateY(-{shift:.1f}px);animation:{name} 2.4s {EASE} "
+                f"{delay + k * 0.15:.2f}s backwards;}}\n"
+                f"@keyframes {name}{{from{{transform:translateY(0);}}}}\n")
+        out += f'<g class="{name}">{col}</g>'
+    clip_id = f"clip{abs(hash((x, y))) % 10000}"
+    defs = (f'<clipPath id="{clip_id}"><rect x="{left - 4:.1f}" y="{y - size:.1f}" '
+            f'width="{cw * len(value) + 8:.1f}" height="{line:.1f}"/></clipPath>')
+    return f'<g clip-path="url(#{clip_id})">{out}</g>', css, defs
+
+
+def scholar_stats(t):
+    css, body, defs = "", "", spectrum_gradient("spec", 880)
+    body += card_rect(t, 10, 8, 860, 220)
+    body += (f'<text class="rise" x="44" y="62" font-size="13" font-weight="600" letter-spacing="2.5" '
+             f'fill="{t["sec"]}">GOOGLE SCHOLAR</text>'
+             f'<text class="rise" style="animation-delay:.1s" x="44" y="98" font-size="28" font-weight="700" '
+             f'letter-spacing="-.6" fill="{t["text"]}">Research at a glance.</text>'
+             f'<text class="rise" style="animation-delay:.2s" x="44" y="128" font-size="15.5" fill="{t["sec"]}">'
+             f'AI for Science · Foundation Models</text>'
+             f'<text class="rise" style="animation-delay:.3s" x="44" y="196" font-size="14" font-weight="500" '
+             f'fill="{t["blue"]}">View profile ›</text>')
+    for i, (val, label) in enumerate(SCHOLAR):
+        cx = 470 + i * 140
+        g, c, d = odometer(t, cx, 128, val, 54, 0.3 + i * 0.2, "url(#spec)")
+        css += c
+        defs += d
+        body += g
+        body += (f'<text class="rise" style="animation-delay:{0.5 + i * 0.2:.2f}s" x="{cx}" y="166" '
+                 f'text-anchor="middle" font-size="14" fill="{t["sec"]}">{label}</text>')
+        if i:
+            body += f'<line x1="{cx - 70}" y1="78" x2="{cx - 70}" y2="172" stroke="{t["line"]}" stroke-width="1"/>'
+    body += (f'<text x="{470 + 140}" y="204" text-anchor="middle" font-size="11.5" fill="{t["ter"]}">'
+             f'As of December 2026</text>')
+    return svg(880, 236, "Google Scholar: 66 citations, h-index 4, 16 works listed, as of December 2026.",
+               body, css, defs)
+
+
+# ---------------------------------------------------------------------------
+# Profile buttons
+# ---------------------------------------------------------------------------
+
+
+def button(t, label, icon):
+    css = f"""
+.sheen{{animation:sheen 4.5s {EASE} infinite;}}
+@keyframes sheen{{0%,55%{{transform:translateX(-120px);}}85%,100%{{transform:translateX(300px);}}}}
+"""
+    defs = ('<clipPath id="pill"><rect x="4" y="4" width="232" height="52" rx="26"/></clipPath>'
+            '<linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
+            '<stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>'
+            '</linearGradient>')
+    fill = t["text"]
+    fg = t["card"] if t is THEMES["light"] else "#000"
+    body = (f'<g class="rise"><rect x="4" y="4" width="232" height="52" rx="26" fill="{fill}"/>'
+            f'<g clip-path="url(#pill)"><rect class="sheen" x="0" y="0" width="70" height="60" '
+            f'fill="url(#shine)" transform="skewX(-20)"/></g>'
+            f'<g transform="translate(34 30)">{icon(fg, fill)}</g>'
+            f'<text x="134" y="36" text-anchor="middle" font-size="16" font-weight="600" fill="{fg}">{esc(label)} ›</text></g>')
+    return svg(240, 60, label, body, css, defs)
+
+
+def icon_scholar(c, bg):
+    return (f'<path d="M-11 -2 L0 -10 L11 -2 Z" fill="{c}"/>'
+            f'<circle cx="0" cy="4" r="6" fill="{c}"/>')
+
+
+def icon_linkedin(c, bg):
+    return (f'<rect x="-10" y="-10" width="20" height="20" rx="4" fill="{c}"/>'
+            f'<text x="0" y="5" text-anchor="middle" font-size="12.5" font-weight="700" fill="{bg}">in</text>')
 
 
 # ---------------------------------------------------------------------------
@@ -575,6 +671,75 @@ def scene_loop(t):
     return g, css, ""
 
 
+def scene_sentinel(t):
+    """Agent calls flow toward infrastructure; a policy gate lets most through and stops one."""
+    css = f"""
+.req{{animation:req 4s {EASE} infinite backwards;}}
+@keyframes req{{0%{{transform:translateX(0);opacity:0;}}8%{{opacity:1;}}45%,100%{{transform:translateX(250px);opacity:1;}}}}
+.bad{{animation:bad 4s {EASE} infinite backwards;}}
+@keyframes bad{{0%{{transform:translateX(0);opacity:0;}}8%{{opacity:1;}}30%{{transform:translateX(118px);}}42%{{transform:translateX(96px);opacity:1;}}60%,100%{{transform:translateX(96px);opacity:0;}}}}
+.gate{{animation:gate 4s ease-in-out infinite;}}
+@keyframes gate{{0%,26%,48%,100%{{stroke:{t['line']};}}32%,40%{{stroke:#ff453a;}}}}
+.shield{{transform-box:fill-box;transform-origin:center;animation:shield 4s {EASE} infinite;}}
+@keyframes shield{{0%,28%,46%,100%{{transform:scale(1);}}34%{{transform:scale(1.12);}}}}
+"""
+    g = f'<rect width="384" height="180" fill="{t["panel"]}"/>'
+    # Agent on the left.
+    g += (f'<rect x="20" y="60" width="60" height="60" rx="16" fill="url(#spec)"/>'
+          f'<circle cx="41" cy="86" r="4" fill="#fff"/><circle cx="59" cy="86" r="4" fill="#fff"/>'
+          f'<rect x="40" y="98" width="20" height="4" rx="2" fill="#fff" fill-opacity=".85"/>'
+          f'<text x="50" y="140" text-anchor="middle" font-size="10.5" font-weight="600" fill="{t["ter"]}">Agent</text>')
+    # Policy gate in the middle.
+    g += (f'<line class="gate" x1="196" y1="30" x2="196" y2="150" stroke="{t["line"]}" stroke-width="3" '
+          f'stroke-linecap="round" stroke-dasharray="2 9"/>'
+          f'<g class="shield"><path d="M196 62 l20 8 v16 c0 14 -9 22 -20 27 c-11 -5 -20 -13 -20 -27 v-16 z" '
+          f'fill="{t["card"]}" stroke="{t["text"]}" stroke-width="2"/>'
+          f'<path d="M188 86 l6 6 l10 -11" fill="none" stroke="#30d158" stroke-width="2.6" '
+          f'stroke-linecap="round" stroke-linejoin="round"/></g>'
+          f'<text x="196" y="140" text-anchor="middle" font-size="10.5" font-weight="600" fill="{t["ter"]}">Policy</text>')
+    # Infrastructure on the right: a small rack.
+    for k in range(3):
+        y = 56 + k * 24
+        g += (f'<rect x="318" y="{y}" width="48" height="18" rx="5" fill="{t["card"]}" stroke="{t["line"]}"/>'
+              f'<circle cx="328" cy="{y + 9}" r="2.5" fill="#30d158"/>'
+              f'<rect x="336" y="{y + 7.5}" width="22" height="3" rx="1.5" fill="{t["bar"]}"/>')
+    g += f'<text x="342" y="140" text-anchor="middle" font-size="10.5" font-weight="600" fill="{t["ter"]}">MCP tools</text>'
+    # Requests: three pass, one is stopped at the gate.
+    for k, (y, delay) in enumerate([(74, 0), (96, 1.0), (118, 2.6)]):
+        g += (f'<rect class="req" style="animation-delay:{delay}s" x="74" y="{y - 5}" width="22" height="10" '
+              f'rx="5" fill="{t["blue"]}"/>')
+    g += '<rect class="bad" style="animation-delay:1.6s" x="74" y="81" width="22" height="10" rx="5" fill="#ff453a"/>'
+    return g, css, ""
+
+
+def scene_patent(t):
+    """Raw text turns into structured features."""
+    css = f"""
+.src{{transform-box:fill-box;transform-origin:0 50%;animation:src 6s {EASE} infinite backwards;}}
+@keyframes src{{0%{{transform:scaleX(0);}}14%,86%{{transform:scaleX(1);}}100%{{transform:scaleX(0);}}}}
+.chip{{transform-box:fill-box;transform-origin:center;animation:chip 6s {EASE} infinite backwards;}}
+@keyframes chip{{0%,30%{{transform:scale(0);opacity:0;}}40%,86%{{transform:scale(1);opacity:1;}}100%{{transform:scale(0);opacity:0;}}}}
+.beam{{stroke-dasharray:4 6;animation:beam 1s linear infinite;}}
+@keyframes beam{{to{{stroke-dashoffset:-10;}}}}
+"""
+    g = f'<rect width="384" height="180" fill="{t["panel"]}"/>'
+    g += f'<rect x="22" y="22" width="150" height="136" rx="12" fill="{t["card"]}"/>'
+    for k, wdt in enumerate([118, 104, 122, 90, 112, 70]):
+        g += (f'<rect class="src" style="animation-delay:{k * 0.12:.2f}s" x="36" y="{40 + k * 18}" '
+              f'width="{wdt}" height="6" rx="3" fill="{t["bar"]}"/>')
+    g += f'<path class="beam" d="M182 90 L214 90" stroke="{t["ter"]}" stroke-width="2" stroke-linecap="round"/>'
+    chips = [("entity", 0), ("date", 1), ("topic", 2), ("intent", 3), ("score", 4)]
+    pos = [(226, 34, 70), (304, 34, 56), (226, 74, 62), (296, 74, 64), (226, 114, 60)]
+    for (label, k), (x, y, w) in zip(chips, pos):
+        hl = k == 2
+        g += (f'<g class="chip" style="animation-delay:{0.1 + k * 0.12:.2f}s">'
+              f'<rect x="{x}" y="{y}" width="{w}" height="28" rx="14" fill="{t["card"]}" '
+              f'stroke="{"url(#spec)" if hl else t["line"]}" stroke-width="{2 if hl else 1}"/>'
+              f'<rect x="{x + 12}" y="{y + 11}" width="{w - 24}" height="6" rx="3" '
+              f'fill="{"url(#spec)" if hl else t["bar"]}"/></g>')
+    return g, css, ""
+
+
 CARDS = [
     ("olivine", scene_olivine, "Olivine",
      ["A Pomodoro timer for the Mac menu bar and", "notch, made for staying in flow."], "Swift · macOS", "View project"),
@@ -588,10 +753,14 @@ CARDS = [
      ["A framework for scoring LLM-generated", "video chapters, automatic and by hand."], "Python · LLM evaluation", "View project"),
     ("advanced-rag", scene_rag, "Advanced RAG",
      ["A hands-on tutorial on retrieval", "and reranking for better answers."], "LangChain · Qdrant · Cohere", "View project"),
+    ("sentinel", scene_sentinel, "InfrastructureSentinel · AAAI 2026",
+     ["Policy-enforced guardrails for secure,", "MCP-driven infrastructure agents."], "Paper · Co-author", "Read paper"),
     ("sublime", scene_sublime, "SubLIME · ACL 2025",
-     ["Evaluating LLMs on smaller benchmarks", "while preserving model rankings."], "Paper", "Read paper"),
-    ("sc24", scene_loop, "SC24",
-     ["Talks on foundation models and active", "learning for autonomous experiments."], "Talks", "See talks"),
+     ["Evaluating LLMs on smaller benchmarks", "while preserving model rankings."], "Paper · First author", "Read paper"),
+    ("sc24", scene_loop, "Autonomous experiments",
+     ["Active learning and meta-learning to steer", "electron microscopy, at SC23 and SC24."], "Papers · Talks", "See talks"),
+    ("patent", scene_patent, "Generating textual features",
+     ["A US patent application on methods and", "systems for generating textual features."], "Patent application · 2025", "View on Scholar"),
 ]
 
 
@@ -603,7 +772,7 @@ def card(t, scene_fn, title, desc, tags, cta):
 <g class="rise">
 {card_rect(t, 12, 8, 416, 328)}
 <g transform="translate(28 24)" clip-path="url(#panel)">{scene}</g>
-<text x="36" y="240" font-size="22" font-weight="600" letter-spacing="-.4" fill="{t['text']}">{esc(title)}</text>
+<text x="36" y="240" font-size="{22 if len(title) <= 26 else 19.5}" font-weight="600" letter-spacing="-.4" fill="{t['text']}">{esc(title)}</text>
 <text x="36" y="266" font-size="15" fill="{t['sec']}">{esc(desc[0])}</text>
 <text x="36" y="286" font-size="15" fill="{t['sec']}">{esc(desc[1])}</text>
 <text x="36" y="316" font-size="13" fill="{t['ter']}">{esc(tags)}</text>
@@ -631,11 +800,15 @@ def main():
         files = {
             "hero": hero(t),
             "section-expertise": heading(t, "What I work on.", "Where I spend my days, and the problems I keep coming back to."),
-            "expertise": expertise(t),
+            "scholar": scholar_stats(t),
+            "button-scholar": button(t, "Google Scholar", icon_scholar),
+            "button-linkedin": button(t, "LinkedIn", icon_linkedin),
             "section-work": heading(t, "Selected work.", "Things I've built, from Mac apps to agent tooling."),
-            "section-research": heading(t, "Research and talks.", "Published work and conference sessions."),
+            "section-research": heading(t, "Research and talks.", "Papers, talks and a patent application."),
             "footer": footer(t),
         }
+        for i in range(len(EXPERTISE)):
+            files[f"tile-{i + 1}"] = expertise_tile(t, i)
         for slug, fn, *rest in CARDS:
             files[f"card-{slug}"] = card(t, fn, *rest)
         for stem, content in files.items():
