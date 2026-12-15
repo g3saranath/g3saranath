@@ -795,6 +795,63 @@ def footer(t):
     return svg(880, 90, "Designed with care in Singapore. Thanks for stopping by.", body, "", defs)
 
 
+# ---------------------------------------------------------------------------
+# Featured work: an auto-advancing spotlight
+# ---------------------------------------------------------------------------
+
+FEATURED = [
+    ("ACL 2025 · FIRST AUTHOR", "SubLIME",
+     ["Data-efficient LLM evaluation: a small", "subset of a benchmark that keeps rankings."],
+     "26 citations, my most cited work", scene_sublime),
+    ("AAAI 2026", "InfrastructureSentinel",
+     ["Policy-enforced guardrails for secure,", "MCP-driven infrastructure agents."],
+     "Safe agentic AI for real infrastructure", scene_sentinel),
+    ("SC23 · SC24 · SUPERCOMPUTING ASIA 2025", "Autonomous microscopy",
+     ["Active learning and AI agents that steer", "electron microscopy experiments."],
+     "4 papers and talks across three conferences", scene_loop),
+]
+
+
+def featured(t):
+    step = 6.0
+    n = len(FEATURED)
+    cycle = step * n
+    share = 100 / n
+    css = f"""
+.slide{{opacity:0;animation:slide {cycle}s {EASE} infinite backwards;}}
+@keyframes slide{{
+ 0%{{opacity:0;transform:translateX(28px);}}
+ {share * .12:.2f}%{{opacity:1;transform:translateX(0);}}
+ {share * .9:.2f}%{{opacity:1;transform:translateX(0);}}
+ {share:.2f}%{{opacity:0;transform:translateX(-28px);}}
+ 100%{{opacity:0;transform:translateX(-28px);}}}}
+.dot{{transform-box:fill-box;transform-origin:0 50%;animation:dot {cycle}s linear infinite backwards;}}
+@keyframes dot{{0%{{transform:scaleX(0);}}{share:.2f}%{{transform:scaleX(1);}}{share + .01:.2f}%,100%{{transform:scaleX(0);}}}}
+@media (prefers-reduced-motion:reduce){{.slide{{opacity:0;}}.s0{{opacity:1;}}}}
+"""
+    defs = (spectrum_gradient("spec", 384, animate=False) + spectrum_gradient("specT", 880) +
+            '<clipPath id="panel"><rect width="384" height="180" rx="20"/></clipPath>')
+    body = card_rect(t, 10, 8, 860, 384, r=32)
+    for i, (eyebrow, title, desc, stat, scene_fn) in enumerate(FEATURED):
+        scene, scss, sdefs = scene_fn(t)
+        css += scss
+        defs += sdefs
+        body += (f'<g class="slide s{i}" style="animation-delay:{i * step:.1f}s">'
+                 f'<text x="56" y="112" font-size="12.5" font-weight="600" letter-spacing="2.2" fill="url(#specT)">{esc(eyebrow)}</text>'
+                 f'<text x="54" y="166" font-size="{44 if len(title) < 16 else 36}" font-weight="700" letter-spacing="-1.2" fill="{t["text"]}">{esc(title)}</text>'
+                 f'<text x="56" y="210" font-size="18" fill="{t["sec"]}">{esc(desc[0])}</text>'
+                 f'<text x="56" y="236" font-size="18" fill="{t["sec"]}">{esc(desc[1])}</text>'
+                 f'<text x="56" y="290" font-size="15" font-weight="600" fill="{t["text"]}">{esc(stat)}</text>'
+                 f'<g transform="translate(454 112)" clip-path="url(#panel)">{scene}</g></g>')
+    for i in range(n):
+        x = 56 + i * 46
+        body += (f'<rect x="{x}" y="340" width="36" height="4" rx="2" fill="{t["line"]}"/>'
+                 f'<rect class="dot" style="animation-delay:{i * step:.1f}s" x="{x}" y="340" width="36" height="4" rx="2" fill="{t["text"]}"/>')
+    body += f'<text x="824" y="346" text-anchor="end" font-size="14" font-weight="500" fill="{t["blue"]}">All research on Scholar ›</text>'
+    title = "Featured work: " + "; ".join(f"{f[1]} ({f[0].title()})" for f in FEATURED) + "."
+    return svg(880, 400, title, body, css, defs)
+
+
 def main():
     for name, t in THEMES.items():
         files = {
@@ -803,6 +860,8 @@ def main():
             "scholar": scholar_stats(t),
             "button-scholar": button(t, "Google Scholar", icon_scholar),
             "button-linkedin": button(t, "LinkedIn", icon_linkedin),
+            "section-featured": heading(t, "Featured work.", "The research I'm proudest of, one at a time."),
+            "featured": featured(t),
             "section-work": heading(t, "Selected work.", "Things I've built, from Mac apps to agent tooling."),
             "section-research": heading(t, "Research and talks.", "Papers, talks and a patent application."),
             "footer": footer(t),

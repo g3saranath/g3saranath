@@ -9,6 +9,10 @@
   <a href="https://www.linkedin.com/in/gayathri-saranathan-2346a6183/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-linkedin-dark.svg"><img src="assets/button-linkedin-light.svg" width="200" alt="LinkedIn"></picture></a>
 </p>
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/section-featured-dark.svg"><img src="assets/section-featured-light.svg" width="100%" alt="Featured work."></picture>
+
+<a href="https://scholar.google.com/citations?user=haF4QnMAAAAJ&hl=en"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/featured-dark.svg"><img src="assets/featured-light.svg" width="100%" alt="Featured work: SubLIME (ACL 2025, first author, 26 citations); InfrastructureSentinel (AAAI 2026); autonomous microscopy (SC23, SC24, Supercomputing Asia 2025)."></picture></a>
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/section-expertise-dark.svg"><img src="assets/section-expertise-light.svg" width="100%" alt="What I work on."></picture>
 
 <p align="center">
