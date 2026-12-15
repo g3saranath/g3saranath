@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="880" height="440" viewBox="0 0 880 440" role="img" aria-labelledby="title"><title id="title">Gayathri Saranathan, Senior/Lead Engineer on the AI Enablement team at HPE Labs in Singapore, building enterprise agentic AI.</title><style>
+text{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
+.rise{animation:rise 1.1s cubic-bezier(.22,1,.36,1) backwards;}
+@keyframes rise{from{opacity:0;transform:translateY(18px);}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .7s cubic-bezier(.22,1,.36,1) backwards;}
+@keyframes pop{from{opacity:0;transform:scale(.4);}}
+.draw{stroke-dasharray:1;animation:draw 1.2s cubic-bezier(.22,1,.36,1) backwards;}
+@keyframes draw{from{stroke-dashoffset:1;}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;}}
+
+.orb{animation:drift 22s ease-in-out infinite alternate;}
+.o2{animation-duration:26s;animation-delay:-9s;}
+.o3{animation-duration:30s;animation-delay:-17s;}
+@keyframes drift{
+ 0%{transform:translate(0,0) scale(1);}
+ 50%{transform:translate(70px,-40px) scale(1.12);}
+ 100%{transform:translate(-60px,30px) scale(.94);}}
+.eyebrow{animation-delay:.05s;} .name{animation-delay:.18s;}
+.role{animation-delay:.34s;} .focuswrap{animation-delay:.55s;}
+.word{opacity:0;animation:word 16.0s cubic-bezier(.22,1,.36,1) infinite backwards;}
+@keyframes word{
+ 0%{opacity:0;transform:translateY(22px);}
+ 3.60%{opacity:1;transform:translateY(0);}
+ 17.20%{opacity:1;transform:translateY(0);}
+ 20.00%{opacity:0;transform:translateY(-22px);}
+ 100%{opacity:0;transform:translateY(-22px);}}
+.chev{animation:chev 2.4s ease-in-out infinite;}
+@keyframes chev{0%,100%{transform:translateY(0);opacity:.5;}50%{transform:translateY(6px);opacity:1;}}
+@media (prefers-reduced-motion:reduce){.word{opacity:0;}.w0{opacity:1;}}
+</style><defs><clipPath id="frame"><rect width="880" height="440" rx="32"/></clipPath><radialGradient id="orb0"><stop offset="0" stop-color="#0894ff" stop-opacity="0.75"/><stop offset="1" stop-color="#0894ff" stop-opacity="0"/></radialGradient><radialGradient id="orb1"><stop offset="0" stop-color="#c959dd" stop-opacity="0.75"/><stop offset="1" stop-color="#c959dd" stop-opacity="0"/></radialGradient><radialGradient id="orb2"><stop offset="0" stop-color="#ff9004" stop-opacity="0.75"/><stop offset="1" stop-color="#ff9004" stop-opacity="0"/></radialGradient><linearGradient id="spec" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="620" y2="0" spreadMethod="reflect"><stop offset="0.000" stop-color="#0894ff"/><stop offset="0.333" stop-color="#c959dd"/><stop offset="0.667" stop-color="#ff2e54"/><stop offset="1.000" stop-color="#ff9004"/><animateTransform attributeName="gradientTransform" type="translate" values="0 0;620 0" dur="8s" repeatCount="indefinite"/></linearGradient></defs>
+<g clip-path="url(#frame)">
+ <rect width="880" height="440" fill="#000000"/>
+ <g transform="translate(170 120)"><circle class="orb o1" r="300" fill="url(#orb0)"/></g><g transform="translate(700 110)"><circle class="orb o2" r="300" fill="url(#orb1)"/></g><g transform="translate(520 430)"><circle class="orb o3" r="300" fill="url(#orb2)"/></g>
+</g>
+<text class="rise eyebrow" x="440" y="116" text-anchor="middle" font-size="13" font-weight="600" letter-spacing="3" fill="#a1a1a6">AI ENABLEMENT · HPE LABS · SINGAPORE</text>
+<text class="rise name" x="440" y="196" text-anchor="middle" font-size="64" font-weight="700" letter-spacing="-1.6" fill="#f5f5f7">Gayathri Saranathan</text>
+<text class="rise role" x="440" y="242" text-anchor="middle" font-size="23" font-weight="400" letter-spacing="-.2" fill="#a1a1a6">Senior/Lead Engineer, building enterprise agentic AI.</text>
+<g class="rise focuswrap"><text class="word w0" x="440" y="330" text-anchor="middle" font-size="34" font-weight="600" letter-spacing="-.5" fill="url(#spec)" style="animation-delay:0.0s">Enterprise agentic AI</text><text class="word w1" x="440" y="330" text-anchor="middle" font-size="34" font-weight="600" letter-spacing="-.5" fill="url(#spec)" style="animation-delay:3.2s">LLM evaluation</text><text class="word w2" x="440" y="330" text-anchor="middle" font-size="34" font-weight="600" letter-spacing="-.5" fill="url(#spec)" style="animation-delay:6.4s">Retrieval and RAG</text><text class="word w3" x="440" y="330" text-anchor="middle" font-size="34" font-weight="600" letter-spacing="-.5" fill="url(#spec)" style="animation-delay:9.6s">AI for scientific discovery</text><text class="word w4" x="440" y="330" text-anchor="middle" font-size="34" font-weight="600" letter-spacing="-.5" fill="url(#spec)" style="animation-delay:12.8s">Thoughtful desktop apps</text></g>
+<g class="chev"><path d="M428 392 l12 9 l12 -9" fill="none" stroke="#8e8e93" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="440" height="352" viewBox="0 0 440 352" role="img" aria-labelledby="title"><title id="title">Advanced RAG. A hands-on tutorial on retrieval and reranking for better answers.</title><style>
+text{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
+.rise{animation:rise 1.1s cubic-bezier(.22,1,.36,1) backwards;}
+@keyframes rise{from{opacity:0;transform:translateY(18px);}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .7s cubic-bezier(.22,1,.36,1) backwards;}
+@keyframes pop{from{opacity:0;transform:scale(.4);}}
+.draw{stroke-dasharray:1;animation:draw 1.2s cubic-bezier(.22,1,.36,1) backwards;}
+@keyframes draw{from{stroke-dashoffset:1;}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;}}
+.flow{stroke-dasharray:4 6;animation:flow 1s linear infinite;}
+@keyframes flow{to{stroke-dashoffset:-10;}}
+.q{transform-box:fill-box;transform-origin:center;animation:q 7s cubic-bezier(.22,1,.36,1) infinite;}
+@keyframes q{0%,100%{transform:scale(1);}6%{transform:scale(1.08);}12%{transform:scale(1);}}
+.k0{animation:k0 7s cubic-bezier(.22,1,.36,1) infinite backwards;}
+@keyframes k0{0%,4%{opacity:0;transform:translate(36px,0);}16%,42%{opacity:1;transform:translate(0,0);}58%,90%{opacity:1;transform:translate(0,38px);}100%{opacity:0;transform:translate(0,38px);}}
+.k1{animation:k1 7s cubic-bezier(.22,1,.36,1) infinite backwards;}
+@keyframes k1{0%,8%{opacity:0;transform:translate(36px,0);}20%,42%{opacity:1;transform:translate(0,0);}58%,90%{opacity:1;transform:translate(0,38px);}100%{opacity:0;transform:translate(0,38px);}}
+.k2{animation:k2 7s cubic-bezier(.22,1,.36,1) infinite backwards;}
+@keyframes k2{0%,12%{opacity:0;transform:translate(36px,0);}24%,42%{opacity:1;transform:translate(0,0);}58%,90%{opacity:1;transform:translate(0,-76px);}100%{opacity:0;transform:translate(0,-76px);}}
+.k3{animation:k3 7s cubic-bezier(.22,1,.36,1) infinite backwards;}
+@keyframes k3{0%,16%{opacity:0;transform:translate(36px,0);}28%,42%{opacity:1;transform:translate(0,0);}58%,90%{opacity:1;transform:translate(0,0px);}100%{opacity:0;transform:translate(0,0px);}}
+</style><defs><linearGradient id="spec" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="384" y2="0" spreadMethod="reflect"><stop offset="0.000" stop-color="#0894ff"/><stop offset="0.333" stop-color="#c959dd"/><stop offset="0.667" stop-color="#ff2e54"/><stop offset="1.000" stop-color="#ff9004"/></linearGradient><clipPath id="panel"><rect width="384" height="180" rx="18"/></clipPath></defs>
+<g class="rise">
+<rect x="12" y="8" width="416" height="328" rx="28" fill="#1c1c1e" stroke="#2c2c2e"/>
+<g transform="translate(28 24)" clip-path="url(#panel)"><rect width="384" height="180" fill="#2c2c2e"/><g class="q"><rect x="22" y="68" width="92" height="42" rx="21" fill="#2997ff"/><circle cx="54" cy="87" r="7" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M59 92 l6 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><rect x="72" y="85" width="26" height="4" rx="2" fill="#fff" fill-opacity=".8"/></g><path class="flow" d="M122 89 L170 89" stroke="#8e8e93" stroke-width="2" stroke-linecap="round"/><g class="k0"><rect x="182" y="20" width="180" height="28" rx="9" fill="#1c1c1e" stroke="#3a3a3c" stroke-width="1"/><rect x="194" y="31" width="84" height="6" rx="3" fill="#48484a"/><text x="350" y="38" text-anchor="end" font-size="11" font-weight="600" fill="#8e8e93">.71</text></g><g class="k1"><rect x="182" y="58" width="180" height="28" rx="9" fill="#1c1c1e" stroke="#3a3a3c" stroke-width="1"/><rect x="194" y="69" width="84" height="6" rx="3" fill="#48484a"/><text x="350" y="76" text-anchor="end" font-size="11" font-weight="600" fill="#8e8e93">.58</text></g><g class="k2"><rect x="182" y="96" width="180" height="28" rx="9" fill="#1c1c1e" stroke="url(#spec)" stroke-width="2"/><rect x="194" y="107" width="96" height="6" rx="3" fill="url(#spec)"/><text x="350" y="114" text-anchor="end" font-size="11" font-weight="600" fill="#f5f5f7">.94</text></g><g class="k3"><rect x="182" y="134" width="180" height="28" rx="9" fill="#1c1c1e" stroke="#3a3a3c" stroke-width="1"/><rect x="194" y="145" width="84" height="6" rx="3" fill="#48484a"/><text x="350" y="152" text-anchor="end" font-size="11" font-weight="600" fill="#8e8e93">.42</text></g></g>
+<text x="36" y="240" font-size="22" font-weight="600" letter-spacing="-.4" fill="#f5f5f7">Advanced RAG</text>
+<text x="36" y="266" font-size="15" fill="#a1a1a6">A hands-on tutorial on retrieval</text>
+<text x="36" y="286" font-size="15" fill="#a1a1a6">and reranking for better answers.</text>
+<text x="36" y="316" font-size="13" fill="#8e8e93">LangChain · Qdrant · Cohere</text>
+<text x="404" y="316" text-anchor="end" font-size="14" font-weight="500" fill="#2997ff">View project ›</text>
+</g></svg>
