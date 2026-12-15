@@ -848,7 +848,8 @@ def featured(t):
         body += (f'<rect x="{x}" y="340" width="36" height="4" rx="2" fill="{t["line"]}"/>'
                  f'<rect class="dot" style="animation-delay:{i * step:.1f}s" x="{x}" y="340" width="36" height="4" rx="2" fill="{t["text"]}"/>')
     body += f'<text x="824" y="346" text-anchor="end" font-size="14" font-weight="500" fill="{t["blue"]}">All research on Scholar ›</text>'
-    title = "Featured work: " + "; ".join(f"{f[1]} ({f[0].title()})" for f in FEATURED) + "."
+    title = ("Featured work: SubLIME (ACL 2025, first author, 26 citations); InfrastructureSentinel (AAAI 2026); "
+             "autonomous microscopy (SC23, SC24, Supercomputing Asia 2025).")
     return svg(880, 400, title, body, css, defs)
 
 
