@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="440" height="352" viewBox="0 0 440 352" role="img" aria-labelledby="title"><title id="title">SC24. Talks on foundation models and active learning for autonomous experiments.</title><style>
+text{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
+.rise{animation:rise 1.1s cubic-bezier(.22,1,.36,1) backwards;}
+@keyframes rise{from{opacity:0;transform:translateY(18px);}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .7s cubic-bezier(.22,1,.36,1) backwards;}
+@keyframes pop{from{opacity:0;transform:scale(.4);}}
+.draw{stroke-dasharray:1;animation:draw 1.2s cubic-bezier(.22,1,.36,1) backwards;}
+@keyframes draw{from{stroke-dashoffset:1;}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;}}
+.spin{transform-origin:192px 92px;animation:spin 6s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.n0{transform-box:fill-box;transform-origin:center;animation:n0 6s ease-out infinite;}
+@keyframes n0{0%,0.0%,16.0%,100%{transform:scale(1);}21.0%{transform:scale(1.35);}}
+.n1{transform-box:fill-box;transform-origin:center;animation:n1 6s ease-out infinite;}
+@keyframes n1{0%,33.3%,49.3%,100%{transform:scale(1);}54.3%{transform:scale(1.35);}}
+.n2{transform-box:fill-box;transform-origin:center;animation:n2 6s ease-out infinite;}
+@keyframes n2{0%,66.6%,82.6%,100%{transform:scale(1);}87.6%{transform:scale(1.35);}}
+</style><defs><linearGradient id="spec" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="384" y2="0" spreadMethod="reflect"><stop offset="0.000" stop-color="#0894ff"/><stop offset="0.333" stop-color="#c959dd"/><stop offset="0.667" stop-color="#ff2e54"/><stop offset="1.000" stop-color="#ff9004"/></linearGradient><clipPath id="panel"><rect width="384" height="180" rx="18"/></clipPath></defs>
+<g class="rise">
+<rect x="12" y="8" width="416" height="328" rx="28" fill="#f5f5f7"/>
+<g transform="translate(28 24)" clip-path="url(#panel)"><rect width="384" height="180" fill="#ffffff"/><circle cx="192" cy="92" r="60" fill="none" stroke="#d2d2d7" stroke-width="2"/><g class="spin"><circle cx="192" cy="92" r="60" fill="none" stroke="url(#spec)" stroke-width="3" stroke-linecap="round" stroke-dasharray="82.9 377.0" transform="rotate(-90 192 92)"/><circle cx="192" cy="32" r="5" fill="#1d1d1f" transform="rotate(79.2 192 92)"/></g><circle class="n0" cx="192.0" cy="32.0" r="9" fill="#f5f5f7" stroke="#1d1d1f" stroke-width="2.2"/><text x="208.0" y="37.0" text-anchor="start" font-size="12" font-weight="600" fill="#6e6e73">Model</text><circle class="n1" cx="244.0" cy="122.0" r="9" fill="#f5f5f7" stroke="#1d1d1f" stroke-width="2.2"/><text x="260.0" y="127.0" text-anchor="start" font-size="12" font-weight="600" fill="#6e6e73">Experiment</text><circle class="n2" cx="140.0" cy="122.0" r="9" fill="#f5f5f7" stroke="#1d1d1f" stroke-width="2.2"/><text x="124.0" y="127.0" text-anchor="end" font-size="12" font-weight="600" fill="#6e6e73">Data</text></g>
+<text x="36" y="240" font-size="22" font-weight="600" letter-spacing="-.4" fill="#1d1d1f">SC24</text>
+<text x="36" y="266" font-size="15" fill="#6e6e73">Talks on foundation models and active</text>
+<text x="36" y="286" font-size="15" fill="#6e6e73">learning for autonomous experiments.</text>
+<text x="36" y="316" font-size="13" fill="#86868b">Talks</text>
+<text x="404" y="316" text-anchor="end" font-size="14" font-weight="500" fill="#0071e3">See talks ›</text>
+</g></svg>

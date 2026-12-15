@@ -1,29 +1,47 @@
 <div align="center">
-  <h1>Gayathri Saranathan</h1>
-  <p>Senior/Lead Engineer · AI Enablement Team, HPE Labs</p>
-  <p>I work on enterprise agentic AI. Previously, I was an AI Researcher at HPE Labs.</p>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="100%" alt="Gayathri Saranathan. Senior/Lead Engineer on the AI Enablement team at HPE Labs in Singapore, building enterprise agentic AI. Previously an AI Researcher at HPE Labs."></picture>
+
 </div>
 
-## Selected work
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/section-expertise-dark.svg"><img src="assets/section-expertise-light.svg" width="100%" alt="What I work on."></picture>
 
-**[Olivine](https://github.com/g3saranath/olivine)**  
-A Pomodoro timer for the Mac menu bar and notch.
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/expertise-dark.svg"><img src="assets/expertise-light.svg" width="100%" alt="Enterprise agentic AI, LLM evaluation, retrieval and RAG, and AI for science."></picture>
 
-**[OpenCode Pet](https://github.com/g3saranath/opencode-pet)**  
-A desktop companion for OpenCode sessions.
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/section-work-dark.svg"><img src="assets/section-work-light.svg" width="100%" alt="Selected work."></picture>
+
+<p align="center">
+  <a href="https://github.com/g3saranath/olivine"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-olivine-dark.svg"><img src="assets/card-olivine-light.svg" width="49%" alt="Olivine: a Pomodoro timer for the Mac menu bar and notch."></picture></a>
+  <a href="https://github.com/g3saranath/opencode-pet"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-opencode-pet-dark.svg"><img src="assets/card-opencode-pet-light.svg" width="49%" alt="OpenCode Scrybe Pet: a desktop companion that narrates an OpenCode session live."></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/g3saranath/RepoGraphs"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-repographs-dark.svg"><img src="assets/card-repographs-light.svg" width="49%" alt="RepoGraphs: open-source AI repositories visualized as code graphs."></picture></a>
+  <a href="https://github.com/g3saranath/smart-assignment-tracker"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-assignment-tracker-dark.svg"><img src="assets/card-assignment-tracker-light.svg" width="49%" alt="Smart Assignment Tracker: an agentic assignment assistant built with React and Gemini."></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/g3saranath/llm-generated-video-chapter-evaluation-framework"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-chapter-eval-dark.svg"><img src="assets/card-chapter-eval-light.svg" width="49%" alt="Video Chapter Evaluation: a framework for evaluating LLM-generated video chapters."></picture></a>
+  <a href="https://github.com/g3saranath/Tutorial-on-Advanced-RAG"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-advanced-rag-dark.svg"><img src="assets/card-advanced-rag-light.svg" width="49%" alt="Advanced RAG: a tutorial on retrieval and reranking."></picture></a>
+</p>
 
 <details>
 <summary>More projects</summary>
 
-- [RepoGraphs](https://github.com/g3saranath/RepoGraphs): Open-source AI repositories visualized as code graphs.
-- [Advanced RAG](https://github.com/g3saranath/Tutorial-on-Advanced-RAG): A tutorial on retrieval and reranking.
+- [HPC Copilot trajectories](https://github.com/g3saranath/trajectories-for-hpc-copilot): Curated agent trajectories for a suite of HPC copilot agents.
+- [US Cultural Landscape Analysis](https://github.com/g3saranath/US_cultural_landscape_analysis): A dashboard of audience clusters and engagement across YouTube content.
+- [Dense and Sparse Vector Analysis](https://github.com/g3saranath/Analysis-with-Dense-and-Sparse-Vector): Sparse and dense vectors for real-time financial market analysis.
+- [Sim2Experiment](https://github.com/g3saranath/Sim2Experiment): A model trained on AIMD simulations to find stable structures for experiments.
 
 </details>
 
-## Research & talks
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/section-research-dark.svg"><img src="assets/section-research-light.svg" width="100%" alt="Research and talks."></picture>
 
-**[SubLIME · ACL 2025](https://aclanthology.org/2025.acl-long.1477/)**  
-Evaluating LLMs on smaller benchmarks while preserving model rankings.
+<p align="center">
+  <a href="https://aclanthology.org/2025.acl-long.1477/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-sublime-dark.svg"><img src="assets/card-sublime-light.svg" width="49%" alt="SubLIME, ACL 2025: evaluating LLMs on smaller benchmarks while preserving model rankings."></picture></a>
+  <a href="https://sc24.conference-program.com/presenter/?uid=893904"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-sc24-dark.svg"><img src="assets/card-sc24-light.svg" width="49%" alt="SC24: presentations on foundation models and active learning for autonomous experiments."></picture></a>
+</p>
 
-**[SC24](https://sc24.conference-program.com/presenter/?uid=893904)**  
-Presentations on foundation models and active learning for autonomous experiments.
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg"><img src="assets/footer-light.svg" width="100%" alt="Designed with care in Singapore. Thanks for stopping by."></picture>
+
+<!-- The graphics in assets/ are generated by assets/build.py. Edit that file and run it to change them. -->

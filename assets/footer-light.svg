@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="880" height="90" viewBox="0 0 880 90" role="img" aria-labelledby="title"><title id="title">Designed with care in Singapore. Thanks for stopping by.</title><style>
+text{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
+.rise{animation:rise 1.1s cubic-bezier(.22,1,.36,1) backwards;}
+@keyframes rise{from{opacity:0;transform:translateY(18px);}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .7s cubic-bezier(.22,1,.36,1) backwards;}
+@keyframes pop{from{opacity:0;transform:scale(.4);}}
+.draw{stroke-dasharray:1;animation:draw 1.2s cubic-bezier(.22,1,.36,1) backwards;}
+@keyframes draw{from{stroke-dashoffset:1;}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;}}
+</style><defs><linearGradient id="spec" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="880" y2="0" spreadMethod="reflect"><stop offset="0.000" stop-color="#0894ff"/><stop offset="0.333" stop-color="#c959dd"/><stop offset="0.667" stop-color="#ff2e54"/><stop offset="1.000" stop-color="#ff9004"/><animateTransform attributeName="gradientTransform" type="translate" values="0 0;880 0" dur="8s" repeatCount="indefinite"/></linearGradient></defs>
+<rect x="140" y="20" width="600" height="2" rx="1" fill="url(#spec)" opacity=".8"/>
+<text class="rise" x="440" y="66" text-anchor="middle" font-size="15" fill="#6e6e73">Designed with care in Singapore. Thanks for stopping by.</text>
+</svg>
