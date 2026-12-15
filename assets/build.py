@@ -258,7 +258,7 @@ def tile_science(t):
 .gp{{stroke-dasharray:1;animation:gp 6s {EASE} infinite;}}
 @keyframes gp{{0%{{stroke-dashoffset:1;}}35%,85%{{stroke-dashoffset:0;}}100%{{stroke-dashoffset:0;opacity:0;}}}}
 .band{{transform-box:fill-box;transform-origin:center;animation:band 6s {EASE} infinite;}}
-@keyframes band{{0%{{transform:scaleY(1.8);opacity:.0;}}20%{{opacity:.35;transform:scaleY(1.8);}}75%{{transform:scaleY(1);opacity:.35;}}100%{{transform:scaleY(1);opacity:0;}}}}
+@keyframes band{{0%{{transform:scaleY(1.35);opacity:0;}}20%{{opacity:.3;transform:scaleY(1.35);}}75%{{transform:scaleY(1);opacity:.3;}}100%{{transform:scaleY(1);opacity:0;}}}}
 .pt{{transform-box:fill-box;transform-origin:center;animation:pt 6s {EASE} infinite backwards;}}
 @keyframes pt{{0%{{transform:scale(0);}}12%,85%{{transform:scale(1);}}100%{{transform:scale(0);}}}}
 """
